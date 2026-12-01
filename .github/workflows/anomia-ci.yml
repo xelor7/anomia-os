@@ -1,0 +1,15 @@
+name: anomia-ci
+on: [push, pull_request]
+jobs:
+  device-layer-audit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        platform: [devices/exynos990, devices/exynos2100]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit ${{ matrix.platform }}
+        run: |
+          python3 tools/anomia-audit.py
+        env:
+          ANOMIA_PLATFORM: ${{ matrix.platform }}

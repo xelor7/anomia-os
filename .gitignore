@@ -4,6 +4,9 @@
 /*
 !/.gitignore
 !/README.md
+!/VERSION
+!/RELEASE-NOTES.md
+!/PUBLISH.md
 !/ci/
 !/.github/
 !/.editorconfig
