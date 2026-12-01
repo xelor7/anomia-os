@@ -27,3 +27,13 @@ bring-up work happens on, honestly labelled `development` with every unmeasured 
 
 Unlocked bootloader (OEM unlocking present and on), TWRP 3.7.1+, macOS or GitHub CI build env.
 See docs/ANOMIA-OS.md §3. Do NOT install anything built with unmeasured facts.
+
+## What's new in this tree (v1.1.0-r9s)
+
+- `docs/PERFORMANCE.md` — the tuning plan: bring-up order from the s21xnu evidence, GPU staged
+  from 2d to Panfrost GLES, and the phone-side companion stack (xelor7/anomia-kernel v1.1.0)
+- `devices/exynos2100/r9s/tune/bootargs-performance.txt` — performance boot-arg layer with
+  proven SoC-family flags vs TODO-MEASURE r9s flags, explicitly separated
+
+**No installer is produced by this release. It is the tuned-port foundation; the flashable
+ZIP arrives after the measured bring-up (docs/ANOMIA-OS.md §2), or not at all if facts lie.**

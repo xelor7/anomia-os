@@ -1,0 +1,20 @@
+# Anomia OS — r9s performance boot-args (merged into the release build line)
+# SKELETON: every line marked TODO-MEASURE is unproven for this exact board and is
+# NOT included in any build until the corresponding measurement exists.
+#
+# Proven on this SoC family (s21xnu, S21+): these three are the bring-up floor.
+cpus=8
+touch_ts=1
+ufs=1
+# TODO-MEASURE (r9s panel dump): display pipeline flags
+# fb_threads=6
+# fb_te=1
+# TODO-MEASURE (r9s thermal dump): DVFS/thermal class for the X1+A78+A55 cluster
+# dvfs=2
+# cpuidle=1
+# TODO-MEASURE (r9s storage dump): UFS gear + root geometry (never guess partitions)
+# ufs_native=1
+# ufs_root=@ROOT_PART@:@ROOT_OFF@:@ROOT_LEN@
+# TODO-MEASURE (r9s Wi-Fi chip): connectivity flags
+# wifi=1
+# bt=1
