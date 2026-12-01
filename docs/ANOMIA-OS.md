@@ -6,11 +6,11 @@ _Anomia OS = Jesvi iOS fork for the Galaxy S21 FE (SM-G990E, `r9s`, Exynos 2100)
 
 | Component | State |
 |---|---|
-| Upstream engine (XNU 8796.121.2, UEFI loader, userland, TWRP installer, restore ZIP) | ✅ upstream, validated on Exynos 990 phones |
-| Exynos 2100 SoC layer (`devices/exynos2100/`) | 🟡 skeleton in this fork, facts pending |
-| r9s device profile (`devices/exynos2100/r9s/`) | 🟡 registered, `TODO-MEASURE` markers everywhere |
-| r9s kernel bring-up (GIC, SMP, UFS, touch, panel) | ❌ not started — the real work |
-| r9s installer ZIP | ❌ blocked by bring-up + `installer_validated: false` |
+| Upstream engine (XNU 8796.121.2, UEFI loader, userland, TWRP installer, restore ZIP) | upstream, validated on Exynos 990 phones |
+| Exynos 2100 SoC layer (`devices/exynos2100/`) | skeleton in this fork, facts pending |
+| r9s device profile (`devices/exynos2100/r9s/`) | registered, `TODO-MEASURE` markers everywhere |
+| r9s kernel bring-up (GIC, SMP, UFS, touch, panel) | not started — the real work |
+| r9s installer ZIP | blocked by bring-up + `installer_validated: false` |
 
 **There is no anomia-os ZIP to flash yet, and this doc will not pretend otherwise.** What exists
 today: the complete fork skeleton on your GitHub account + the evidence and template to do the
@@ -62,13 +62,13 @@ Then, in order:
 ## 4. Root deliverable for the unlocked phone (already built)
 
 - `kko-HZH4.ko` — KernelSU kernel module built for THIS phone's exact kernel
-  (`5.4.242-32179049-abG990EXXSOHZH4`, vermagic-matched). On Drive (permanent):
-  https://drive.google.com/file/d/11gaEOERIMulbMFx1tyD0g6rNsi5amTxh
-- `anomia-root-magisk-module.zip` — Magisk module that loads it at every boot (`post-fs-data.sh`
-  runs `insmod` with `nokprobe=1 allow_shell=1 nopolicy=1 dpolicy_inject=1`); KernelSU manager
-  (Drive: `1q7Fybrb2KXa8uOnxJjkQYLByBYFKcFFI`) then shows root.
-- Flow after unlock: Odin-flash Magisk-patched AP (Magisk app → patch `AP_*.tar`) → flash module
-  ZIP in Magisk → root lives. TWRP route also works.
+  (`5.4.242-32179049-abG990EXXSOHZH4`, vermagic-matched). Source and artifact live in the
+  sibling repository `xelor7/anomia-kernel` (`prebuilt/kko-HZH4.ko`, release v1.0.0-HZH4).
+- The sibling repo's Magisk module loads it at every boot (`post-fs-data.sh` runs `insmod`
+  with `nokprobe=1 allow_shell=1 nopolicy=1 dpolicy_inject=1`); the KernelSU manager — taken
+  from the official KernelSU project's releases page — then shows root.
+- Flow after unlock: Odin-flash Magisk-patched AP (Magisk app → patch `AP_*.tar`) → install the
+  sibling repo's module zip → root lives. TWRP route also works.
 
 ## 5. Risks, honestly
 

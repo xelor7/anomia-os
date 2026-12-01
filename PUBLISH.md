@@ -1,35 +1,28 @@
-# anomia-os → your GitHub as a public fork (60 seconds)
+# anomia-os — publishing and release notes
 
-## The fork route (gives you the real fork relationship)
+This tree already lives at [xelor7/anomia-os](https://github.com/xelor7/anomia-os) as a public
+fork of Jesvi-iOS. This file remains for whoever maintains the fork after thee.
 
-1. Open https://github.com/jesvi-eulah/Jesvi-iOS → top-right **Fork** → Create fork
-2. Your fork page → **Settings → General → Repository name** → rename to **`anomia-os`** → Rename
-3. Download `anomia-os-r9s-kit.zip` (Drive s21 folder), unzip — it contains exactly this repo's
-   Anomia files + `APPLY.txt` mapping each file to its destination folder
-4. In your repo: **Add file → Upload files** → drag the files, following APPLY.txt paths
-   (drag whole folders: `devices/exynos2100/...`, `docs/ANOMIA-OS.md`, `README.md`,
-   `devices/manifest.conf`, `tools/release/targets.py`, `tools/anomia-audit.py`,
-   `.github/workflows/anomia-ci.yml`, `RELEASE-NOTES.md`, `VERSION`)
-   → Commit: `Anomia OS: Exynos 2100 layer + r9s (S21 FE) profile`
-
-## The git route (exact tree, includes history)
+## Keeping the fork current with upstream
 
 ```
-unzip anomia-os-full.zip
-cd anomia-os
-git remote set-url origin https://github.com/YOURNAME/anomia-os.git
-git push -u origin main
+git remote add upstream https://github.com/jesvi-eulah/Jesvi-iOS.git
+git fetch upstream
+git merge upstream/main          # resolve in favour of measured facts
+git push
 ```
-(login with your GitHub username + a Personal Access Token as the password)
 
-## Final release (2 minutes)
+CI (`anomia-ci`) audits both device layers on every push; the audit passes only while every
+claim in the tree is either measured or marked `TODO-MEASURE`.
 
-Your repo → **Releases → Draft a new release** → tag `v1.0.0-r9s` (create on publish) →
-title `anomia-os v1.0.0-r9s — skeleton milestone` → paste `RELEASE-NOTES.md` → **Publish** ✅
-CI (anomia-ci) will run automatically on every push after step 4 and validate the device layer.
+## Cutting a release
 
-## Or hand me the keys
+1. Bump `VERSION` and update `RELEASE-NOTES.md`
+2. `git tag vX.Y.Z-r9s && git push origin vX.Y.Z-r9s`
+3. GitHub → Releases → publish the release for the tag, paste the notes
 
-Create a GitHub Personal Access Token (Settings → Developer settings → Tokens → classic →
-`repo` scope) and send it — I create both public repos (anomia-os fork + anomia-kernel), push
-the trees, and publish both v1.0.0 releases myself.
+## What belongs in a release, and what never does
+
+Belongs: the tree, the notes, checksums of any built artifact.
+Never: Apple's firmware or its pieces, anyone's IMEI or EFS, unmeasured "facts", or links to
+private drives. The parent projects' law is kept: nothing of Apple's is distributed here.
