@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "r9s",
+  "name": "Galaxy S21 FE (SM-G990E, Exynos 2100)",
+  "platform": "exynos2100",
+  "status": "development",
+  "maintainers": [],
+  "models": ["SM-G990E"],
+  "recovery_products": ["r9s"],
+  "bootloaders": [],
+  "installer_validated": false,
+  "partitions": {},
+  "layout": {},
+  "evidence": null
+}

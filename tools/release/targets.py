@@ -24,7 +24,9 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
-PLATFORM = ROOT / 'devices/exynos990'
+# Anomia OS: the platform layer is selectable per target SoC. Default stays exynos990 (upstream
+# behaviour unchanged); the 2100 layer is selected with ANOMIA_PLATFORM=devices/exynos2100.
+PLATFORM = ROOT / os.environ.get('ANOMIA_PLATFORM', 'devices/exynos990')
 BOOTLINE_MAX = 550  # the loader adds ~52 characters; XNU keeps 607
 
 REQUIRED = ('TARGET_NAME', 'TARGET_CODENAME', 'TARGET_ASSERT_MODEL', 'TARGET_RECOVERY_PRODUCTS')
